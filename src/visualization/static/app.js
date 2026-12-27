@@ -191,7 +191,12 @@ async function listPage() {
     else {
       const groups = {};
       rows.forEach((r) => (groups[r[state.list.group] || "–"] ||= []).push(r));
-      body = Object.entries(groups).map(([g, rs]) => `<tr class="group"><td colspan="${cols.length}">${esc(g)} · ${rs.length}</td></tr>` + rs.map(row).join("")).join("");
+      // mean score over the group's rollouts whose scoring finished (every seed in) with a score
+      const mean = (rs) => {
+        const sc = rs.filter((r) => r.score_state === "succeeded" && r.score != null && !r.no_reference).map((r) => r.score);
+        return sc.length ? ` · <span title="mean over the ${sc.length} rollouts whose scoring finished">mean score <strong>${fmt3(sc.reduce((a, b) => a + b, 0) / sc.length)}</strong> (${sc.length} scored)</span>` : "";
+      };
+      body = Object.entries(groups).map(([g, rs]) => `<tr class="group"><td colspan="${cols.length}">${esc(g)} · ${rs.length}${mean(rs)}</td></tr>` + rs.map(row).join("")).join("");
     }
     $app.innerHTML = `
       <h1>Agent rollouts</h1>
