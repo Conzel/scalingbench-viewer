@@ -840,11 +840,13 @@ def _tail(path: Path, lines: int = 30) -> str:
         return ""
 
 
-def scoring(problem_dir: Path) -> Dict[str, Any]:
-    """Everything the Scoring tab shows, except the coord check's series (``/api/coord``)."""
+def scoring(problem_dir: Path, *gold_dirs: Path) -> Dict[str, Any]:
+    """Everything the Scoring tab shows, except the coord check's series (``/api/coord``).
+    ``gold_dirs``: other copies of the rollout, whose gold_check/ stands in for an unscored
+    one's exponent match (written when the agent finished, no GPU needed)."""
     score_dir = problem_dir / "scoring"
     if not score_dir.is_dir():
-        return {"available": False}
+        return {"available": False, "match": gold_match_file(problem_dir, *gold_dirs)}
     run_dir = problem_dir.parents[1]
     rescore = _yaml(run_dir / "scoring_definition.yaml")
     definition = (rescore or _yaml(run_dir / "run_definition.yaml")).get("scoring") or {}
@@ -869,6 +871,8 @@ def scoring(problem_dir: Path) -> Dict[str, Any]:
             }
         )
     match = _yaml_any(score_dir / "exponents_match.yaml", _LOADER)
+    if not isinstance(match, dict) or match.get("rows") is None:
+        match = gold_match_file(problem_dir, *gold_dirs)
     return {
         "available": True,
         "scores": _yaml(score_dir / "scores.yaml"),
@@ -1302,7 +1306,8 @@ class Handler(BaseHTTPRequestHandler):
         if route == "/api/metrics":
             return self._json(metrics(ev / "system_metrics.csv"))
         if route == "/api/scoring":
-            return self._json(scoring(self._scoring_parent(q.get("id", ""), ev)))
+            rid = q.get("id", "")
+            return self._json(scoring(self._scoring_parent(rid, ev), ev.parent, *self._copies(rid)))
         if route == "/api/architecture":
             return self._json(architecture(problem))
         if route == "/api/coord":

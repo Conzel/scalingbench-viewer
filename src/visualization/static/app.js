@@ -297,7 +297,7 @@ async function rolloutPage(id, tab) {
     set("s-score", noRef ? "–" : fmt3(comb.score));
     set("s-score-sub", noRef ? NO_REF : comb.score != null ? `X ${fmt3(fac.exponent_correctness)} · F ${fmt3(fac.flatness)} · P ${fmt3(fac.performance)} · α ${comb.alpha ?? "–"}` : "");
     set("s-match", fmtPct(comb.perc_exponents_match ?? match.perc_exponents_match));
-    set("s-match-sub", match.n_exponents != null ? `${match.n_match} of ${match.n_exponents}` : "");
+    set("s-match-sub", match.n_exponents != null ? `${match.n_match} of ${match.n_exponents}${comb.score == null && match.exponent_correctness != null ? ` · X ${fmt3(match.exponent_correctness)} (not scored yet)` : ""}` : "");
     set("s-flat", fmt3(comb.flatness ?? s0.flatness));
     set("s-acc", noRef ? "–" : fmt3(comb.accuracy ?? s0.accuracy));
     if (noRef) set("s-acc-sub", NO_REF);

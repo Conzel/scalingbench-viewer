@@ -658,7 +658,8 @@ def test_the_api_serves_scoring(scored):
         seed = sc["seeds"][0]
         assert seed["seed"] == 0 and seed["has_coord"] and seed["exponents"][0]["channel"] == "act"
         assert json.loads(_get(base + "/api/scoring?id=run_b/0/moe_allscaling")[1]) == {
-            "available": False
+            "available": False,
+            "match": {},  # no gold check either
         }
         assert json.loads(_get(base + "/api/coord?id=run_a/0/moe_allscaling&seed=0")[1])[
             "available"
@@ -808,3 +809,13 @@ def test_queued_scoring_seeds_show_queued_until_one_runs():
     assert server._combined_state(["queued", "queued"]) == "queued"
     assert server._combined_state(["succeeded", "queued"]) == "queued"
     assert server._combined_state(["running", "queued"]) == "running"
+
+
+def test_an_unscored_rollout_page_shows_its_gold_check(tmp_path):
+    pd = tmp_path / "run" / "rollout_0" / "p"
+    (pd / "gold_check").mkdir(parents=True)
+    (pd / "gold_check" / "exponents_match.yaml").write_text(
+        "n_match: 112\nn_exponents: 124\nexponent_correctness: 1.0\nrows: []\n"
+    )
+    sc = server.scoring(pd)
+    assert sc["available"] is False and sc["match"]["n_match"] == 112
