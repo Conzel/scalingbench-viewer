@@ -1,0 +1,14 @@
+# Install once per clone:  pip install pre-commit && pre-commit install
+#
+# The lint rules live in pyproject.toml under [tool.ruff.lint].
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.3
+    hooks:
+      # Python only: ruff also formats code blocks in Markdown, and it rewrote a doc's
+      # `Problem(...),` snippet into a one-element tuple.
+      - id: ruff-check
+        args: [--fix]
+        types_or: [python, pyi]
+      - id: ruff-format
+        types_or: [python, pyi]

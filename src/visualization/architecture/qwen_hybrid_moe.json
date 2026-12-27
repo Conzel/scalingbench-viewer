@@ -1,0 +1,9648 @@
+{
+ "schema": 1,
+ "problem": "qwen_hybrid_moe",
+ "task": "qwen_hybrid_moe",
+ "family": "moe_transformer",
+ "optimizer": "adamw",
+ "model_class": "QwenHybridMoE",
+ "axes": {
+  "N": {
+   "base": 256,
+   "ladder": [
+    256,
+    512,
+    1024,
+    2048
+   ],
+   "moves": true,
+   "independent": true
+  },
+  "M": {
+   "base": 16,
+   "ladder": [
+    16,
+    32,
+    64,
+    128
+   ],
+   "moves": true,
+   "independent": true
+  }
+ },
+ "blocks": [
+  "layers"
+ ],
+ "modules": {
+  "layers.0": "HybridLayer",
+  "layers.0.mixer": "LinearAttentionMixer",
+  "layers.0.moe": "MoEBlock",
+  "layers.1": "HybridLayer",
+  "layers.1.mixer": "LinearAttentionMixer",
+  "layers.1.moe": "MoEBlock",
+  "layers.2": "HybridLayer",
+  "layers.2.mixer": "LinearAttentionMixer",
+  "layers.2.moe": "MoEBlock",
+  "layers.3": "HybridLayer",
+  "layers.3.mixer": "FullAttentionMixer",
+  "layers.3.moe": "MoEBlock"
+ },
+ "n_layers": 4,
+ "inputs": [
+  0,
+  1
+ ],
+ "tensors": {
+  "wte": {
+   "name": "wte",
+   "module": "wte",
+   "module_class": "ScaledEmbedding",
+   "kind": "ScaledEmbedding",
+   "layer": null,
+   "shape": [
+    50257,
+    256
+   ],
+   "dims": [
+    {
+     "name": "vocab",
+     "role": null,
+     "base": 50257,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      50257,
+      50257,
+      50257,
+      50257
+     ]
+    },
+    {
+     "name": "embedding",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 12865792,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "input",
+   "first_node": 2,
+   "scope": "",
+   "role": "embedding"
+  },
+  "q_proj_l0": {
+   "name": "q_proj_l0",
+   "module": "layers.0.mixer.q_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 5,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "k_proj_l0": {
+   "name": "k_proj_l0",
+   "module": "layers.0.mixer.k_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 8,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "v_proj_l0": {
+   "name": "v_proj_l0",
+   "module": "layers.0.mixer.v_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    512,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 11,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "z_proj_l0": {
+   "name": "z_proj_l0",
+   "module": "layers.0.mixer.z_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    512,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 34,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "a_proj_l0": {
+   "name": "a_proj_l0",
+   "module": "layers.0.mixer.a_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 23,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "b_proj_l0": {
+   "name": "b_proj_l0",
+   "module": "layers.0.mixer.b_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 21,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "q_conv1d_l0": {
+   "name": "q_conv1d_l0",
+   "module": "layers.0.mixer.q_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 0,
+   "shape": [
+    64,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 6,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "k_conv1d_l0": {
+   "name": "k_conv1d_l0",
+   "module": "layers.0.mixer.k_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 0,
+   "shape": [
+    64,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 9,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "v_conv1d_l0": {
+   "name": "v_conv1d_l0",
+   "module": "layers.0.mixer.v_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 0,
+   "shape": [
+    512,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 2048,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 12,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "A_log_l0": {
+   "name": "A_log_l0",
+   "module": "layers.0.mixer.A_log",
+   "module_class": "ScaledBias",
+   "kind": "ScaledBias",
+   "layer": 0,
+   "shape": [
+    16
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 16,
+   "trainable": true,
+   "channels": [],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 28,
+   "scope": "mixer",
+   "role": "parameter (used directly)"
+  },
+  "dt_bias_l0": {
+   "name": "dt_bias_l0",
+   "module": "layers.0.mixer.dt_bias",
+   "module_class": "ScaledBias",
+   "kind": "ScaledBias",
+   "layer": 0,
+   "shape": [
+    16
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 16,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 24,
+   "scope": "mixer",
+   "role": "bias"
+  },
+  "o_proj_l0": {
+   "name": "o_proj_l0",
+   "module": "layers.0.mixer.o_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    256,
+    512
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    }
+   ],
+   "fan_in_base": 512,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 39,
+   "scope": "mixer",
+   "role": "out-projection"
+  },
+  "router_l0": {
+   "name": "router_l0",
+   "module": "layers.0.moe.router",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 43,
+   "scope": "moe",
+   "role": "router"
+  },
+  "expert_gate_l0": {
+   "name": "expert_gate_l0",
+   "module": "layers.0.moe.expert_gate",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 0,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 50,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_up_l0": {
+   "name": "expert_up_l0",
+   "module": "layers.0.moe.expert_up",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 0,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 52,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_down_l0": {
+   "name": "expert_down_l0",
+   "module": "layers.0.moe.expert_down",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 0,
+   "shape": [
+    16,
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp",
+    "act_agg",
+    "init_agg",
+    "prop_agg",
+    "eff_agg"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 54,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "shared_gate_l0": {
+   "name": "shared_gate_l0",
+   "module": "layers.0.moe.shared_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 56,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_up_l0": {
+   "name": "shared_up_l0",
+   "module": "layers.0.moe.shared_up",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 58,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_down_l0": {
+   "name": "shared_down_l0",
+   "module": "layers.0.moe.shared_down",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 60,
+   "scope": "moe",
+   "role": "out-projection"
+  },
+  "shared_expert_gate_l0": {
+   "name": "shared_expert_gate_l0",
+   "module": "layers.0.moe.shared_expert_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 0,
+   "shape": [
+    1,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 1,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 61,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "q_proj_l1": {
+   "name": "q_proj_l1",
+   "module": "layers.1.mixer.q_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 68,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "k_proj_l1": {
+   "name": "k_proj_l1",
+   "module": "layers.1.mixer.k_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 71,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "v_proj_l1": {
+   "name": "v_proj_l1",
+   "module": "layers.1.mixer.v_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    512,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 74,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "z_proj_l1": {
+   "name": "z_proj_l1",
+   "module": "layers.1.mixer.z_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    512,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 97,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "a_proj_l1": {
+   "name": "a_proj_l1",
+   "module": "layers.1.mixer.a_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 86,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "b_proj_l1": {
+   "name": "b_proj_l1",
+   "module": "layers.1.mixer.b_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 84,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "q_conv1d_l1": {
+   "name": "q_conv1d_l1",
+   "module": "layers.1.mixer.q_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 1,
+   "shape": [
+    64,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 69,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "k_conv1d_l1": {
+   "name": "k_conv1d_l1",
+   "module": "layers.1.mixer.k_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 1,
+   "shape": [
+    64,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 72,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "v_conv1d_l1": {
+   "name": "v_conv1d_l1",
+   "module": "layers.1.mixer.v_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 1,
+   "shape": [
+    512,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 2048,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 75,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "A_log_l1": {
+   "name": "A_log_l1",
+   "module": "layers.1.mixer.A_log",
+   "module_class": "ScaledBias",
+   "kind": "ScaledBias",
+   "layer": 1,
+   "shape": [
+    16
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 16,
+   "trainable": true,
+   "channels": [],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 91,
+   "scope": "mixer",
+   "role": "parameter (used directly)"
+  },
+  "dt_bias_l1": {
+   "name": "dt_bias_l1",
+   "module": "layers.1.mixer.dt_bias",
+   "module_class": "ScaledBias",
+   "kind": "ScaledBias",
+   "layer": 1,
+   "shape": [
+    16
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 16,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 87,
+   "scope": "mixer",
+   "role": "bias"
+  },
+  "o_proj_l1": {
+   "name": "o_proj_l1",
+   "module": "layers.1.mixer.o_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    256,
+    512
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    }
+   ],
+   "fan_in_base": 512,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 102,
+   "scope": "mixer",
+   "role": "out-projection"
+  },
+  "router_l1": {
+   "name": "router_l1",
+   "module": "layers.1.moe.router",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 106,
+   "scope": "moe",
+   "role": "router"
+  },
+  "expert_gate_l1": {
+   "name": "expert_gate_l1",
+   "module": "layers.1.moe.expert_gate",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 1,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 113,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_up_l1": {
+   "name": "expert_up_l1",
+   "module": "layers.1.moe.expert_up",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 1,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 115,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_down_l1": {
+   "name": "expert_down_l1",
+   "module": "layers.1.moe.expert_down",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 1,
+   "shape": [
+    16,
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp",
+    "act_agg",
+    "init_agg",
+    "prop_agg",
+    "eff_agg"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 117,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "shared_gate_l1": {
+   "name": "shared_gate_l1",
+   "module": "layers.1.moe.shared_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 119,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_up_l1": {
+   "name": "shared_up_l1",
+   "module": "layers.1.moe.shared_up",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 121,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_down_l1": {
+   "name": "shared_down_l1",
+   "module": "layers.1.moe.shared_down",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 123,
+   "scope": "moe",
+   "role": "out-projection"
+  },
+  "shared_expert_gate_l1": {
+   "name": "shared_expert_gate_l1",
+   "module": "layers.1.moe.shared_expert_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 1,
+   "shape": [
+    1,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 1,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 124,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "q_proj_l2": {
+   "name": "q_proj_l2",
+   "module": "layers.2.mixer.q_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 131,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "k_proj_l2": {
+   "name": "k_proj_l2",
+   "module": "layers.2.mixer.k_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 134,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "v_proj_l2": {
+   "name": "v_proj_l2",
+   "module": "layers.2.mixer.v_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    512,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 137,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "z_proj_l2": {
+   "name": "z_proj_l2",
+   "module": "layers.2.mixer.z_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    512,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 160,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "a_proj_l2": {
+   "name": "a_proj_l2",
+   "module": "layers.2.mixer.a_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 149,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "b_proj_l2": {
+   "name": "b_proj_l2",
+   "module": "layers.2.mixer.b_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 147,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "q_conv1d_l2": {
+   "name": "q_conv1d_l2",
+   "module": "layers.2.mixer.q_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 2,
+   "shape": [
+    64,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 132,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "k_conv1d_l2": {
+   "name": "k_conv1d_l2",
+   "module": "layers.2.mixer.k_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 2,
+   "shape": [
+    64,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 135,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "v_conv1d_l2": {
+   "name": "v_conv1d_l2",
+   "module": "layers.2.mixer.v_conv1d",
+   "module_class": "ScaledDepthwiseConv1d",
+   "kind": "ScaledDepthwiseConv1d",
+   "layer": 2,
+   "shape": [
+    512,
+    4
+   ],
+   "dims": [
+    {
+     "name": "channels",
+     "role": null,
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    },
+    {
+     "name": "taps",
+     "role": "fan_in",
+     "base": 4,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      4,
+      4,
+      4,
+      4
+     ]
+    }
+   ],
+   "fan_in_base": 4,
+   "params_base": 2048,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 138,
+   "scope": "mixer",
+   "role": "short conv"
+  },
+  "A_log_l2": {
+   "name": "A_log_l2",
+   "module": "layers.2.mixer.A_log",
+   "module_class": "ScaledBias",
+   "kind": "ScaledBias",
+   "layer": 2,
+   "shape": [
+    16
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 16,
+   "trainable": true,
+   "channels": [],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 154,
+   "scope": "mixer",
+   "role": "parameter (used directly)"
+  },
+  "dt_bias_l2": {
+   "name": "dt_bias_l2",
+   "module": "layers.2.mixer.dt_bias",
+   "module_class": "ScaledBias",
+   "kind": "ScaledBias",
+   "layer": 2,
+   "shape": [
+    16
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/16",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 16,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 150,
+   "scope": "mixer",
+   "role": "bias"
+  },
+  "o_proj_l2": {
+   "name": "o_proj_l2",
+   "module": "layers.2.mixer.o_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    256,
+    512
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    }
+   ],
+   "fan_in_base": 512,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 165,
+   "scope": "mixer",
+   "role": "out-projection"
+  },
+  "router_l2": {
+   "name": "router_l2",
+   "module": "layers.2.moe.router",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 169,
+   "scope": "moe",
+   "role": "router"
+  },
+  "expert_gate_l2": {
+   "name": "expert_gate_l2",
+   "module": "layers.2.moe.expert_gate",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 2,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 176,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_up_l2": {
+   "name": "expert_up_l2",
+   "module": "layers.2.moe.expert_up",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 2,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 178,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_down_l2": {
+   "name": "expert_down_l2",
+   "module": "layers.2.moe.expert_down",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 2,
+   "shape": [
+    16,
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp",
+    "act_agg",
+    "init_agg",
+    "prop_agg",
+    "eff_agg"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 180,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "shared_gate_l2": {
+   "name": "shared_gate_l2",
+   "module": "layers.2.moe.shared_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 182,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_up_l2": {
+   "name": "shared_up_l2",
+   "module": "layers.2.moe.shared_up",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 184,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_down_l2": {
+   "name": "shared_down_l2",
+   "module": "layers.2.moe.shared_down",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 186,
+   "scope": "moe",
+   "role": "out-projection"
+  },
+  "shared_expert_gate_l2": {
+   "name": "shared_expert_gate_l2",
+   "module": "layers.2.moe.shared_expert_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 2,
+   "shape": [
+    1,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 1,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 187,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "q_proj_l3": {
+   "name": "q_proj_l3",
+   "module": "layers.3.mixer.q_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    1024,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 1024,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "4·N",
+     "ladder": [
+      1024,
+      2048,
+      4096,
+      8192
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 194,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "k_proj_l3": {
+   "name": "k_proj_l3",
+   "module": "layers.3.mixer.k_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    128,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 128,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      128,
+      128,
+      128,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 32768,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 197,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "v_proj_l3": {
+   "name": "v_proj_l3",
+   "module": "layers.3.mixer.v_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    128,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 128,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      128,
+      128,
+      128,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 32768,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 198,
+   "scope": "mixer",
+   "role": "in-projection"
+  },
+  "o_proj_l3": {
+   "name": "o_proj_l3",
+   "module": "layers.3.mixer.o_proj",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    256,
+    512
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 512,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "2·N",
+     "ladder": [
+      512,
+      1024,
+      2048,
+      4096
+     ]
+    }
+   ],
+   "fan_in_base": 512,
+   "params_base": 131072,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 210,
+   "scope": "mixer",
+   "role": "out-projection"
+  },
+  "router_l3": {
+   "name": "router_l3",
+   "module": "layers.3.moe.router",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    16,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 4096,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 214,
+   "scope": "moe",
+   "role": "router"
+  },
+  "expert_gate_l3": {
+   "name": "expert_gate_l3",
+   "module": "layers.3.moe.expert_gate",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 3,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 221,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_up_l3": {
+   "name": "expert_up_l3",
+   "module": "layers.3.moe.expert_up",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 3,
+   "shape": [
+    16,
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw",
+    "bwd_act_agg",
+    "bwd_init_agg",
+    "bwd_prop_agg",
+    "bwd_eff_agg"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 223,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "expert_down_l3": {
+   "name": "expert_down_l3",
+   "module": "layers.3.moe.expert_down",
+   "module_class": "ScaledExpertLinear",
+   "kind": "ScaledExpertLinear",
+   "layer": 3,
+   "shape": [
+    16,
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "experts",
+     "role": null,
+     "base": 16,
+     "axes": {
+      "M": 1.0
+     },
+     "scaling": "M",
+     "ladder": [
+      16,
+      32,
+      64,
+      128
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 262144,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp",
+    "act_agg",
+    "init_agg",
+    "prop_agg",
+    "eff_agg"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [
+    "gates"
+   ],
+   "mup_class": "hidden",
+   "first_node": 225,
+   "scope": "moe",
+   "role": "expert out (aggregated)"
+  },
+  "shared_gate_l3": {
+   "name": "shared_gate_l3",
+   "module": "layers.3.moe.shared_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 227,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_up_l3": {
+   "name": "shared_up_l3",
+   "module": "layers.3.moe.shared_up",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    64,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 229,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "shared_down_l3": {
+   "name": "shared_down_l3",
+   "module": "layers.3.moe.shared_down",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    256,
+    64
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 64,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N/4",
+     "ladder": [
+      64,
+      128,
+      256,
+      512
+     ]
+    }
+   ],
+   "fan_in_base": 64,
+   "params_base": 16384,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "hidden",
+   "first_node": 231,
+   "scope": "moe",
+   "role": "out-projection"
+  },
+  "shared_expert_gate_l3": {
+   "name": "shared_expert_gate_l3",
+   "module": "layers.3.moe.shared_expert_gate",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": 3,
+   "shape": [
+    1,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 1,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      1,
+      1,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 232,
+   "scope": "moe",
+   "role": "in-projection"
+  },
+  "lm_head": {
+   "name": "lm_head",
+   "module": "lm_head",
+   "module_class": "ScaledLinear",
+   "kind": "ScaledLinear",
+   "layer": null,
+   "shape": [
+    50257,
+    256
+   ],
+   "dims": [
+    {
+     "name": "out",
+     "role": "fan_out",
+     "base": 50257,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      50257,
+      50257,
+      50257,
+      50257
+     ]
+    },
+    {
+     "name": "in",
+     "role": "fan_in",
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 256,
+   "params_base": 12865792,
+   "trainable": true,
+   "channels": [
+    "act",
+    "init",
+    "prop",
+    "eff",
+    "inp"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_init",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "output",
+   "first_node": 239,
+   "scope": "",
+   "role": "readout"
+  },
+  "ln_attn_l0": {
+   "name": "ln_attn_l0",
+   "module": "layers.0.ln_attn",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 0,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 4,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_attn_l1": {
+   "name": "ln_attn_l1",
+   "module": "layers.1.ln_attn",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 1,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 67,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_attn_l2": {
+   "name": "ln_attn_l2",
+   "module": "layers.2.ln_attn",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 2,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 130,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_attn_l3": {
+   "name": "ln_attn_l3",
+   "module": "layers.3.ln_attn",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 3,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 193,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_moe_l0": {
+   "name": "ln_moe_l0",
+   "module": "layers.0.ln_moe",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 0,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 42,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_moe_l1": {
+   "name": "ln_moe_l1",
+   "module": "layers.1.ln_moe",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 1,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 105,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_moe_l2": {
+   "name": "ln_moe_l2",
+   "module": "layers.2.ln_moe",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 2,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 168,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_moe_l3": {
+   "name": "ln_moe_l3",
+   "module": "layers.3.ln_moe",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": 3,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 213,
+   "scope": "",
+   "role": "norm gain"
+  },
+  "ln_out_l0": {
+   "name": "ln_out_l0",
+   "module": "layers.0.mixer.ln_out",
+   "module_class": "SharedGain",
+   "kind": "ScaledGain",
+   "layer": 0,
+   "shape": [
+    32
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 32,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 32,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 37,
+   "scope": "mixer",
+   "role": "norm gain"
+  },
+  "ln_out_l1": {
+   "name": "ln_out_l1",
+   "module": "layers.1.mixer.ln_out",
+   "module_class": "SharedGain",
+   "kind": "ScaledGain",
+   "layer": 1,
+   "shape": [
+    32
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 32,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 32,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 100,
+   "scope": "mixer",
+   "role": "norm gain"
+  },
+  "ln_out_l2": {
+   "name": "ln_out_l2",
+   "module": "layers.2.mixer.ln_out",
+   "module_class": "SharedGain",
+   "kind": "ScaledGain",
+   "layer": 2,
+   "shape": [
+    32
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 32,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 32,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 163,
+   "scope": "mixer",
+   "role": "norm gain"
+  },
+  "ln_q_l3": {
+   "name": "ln_q_l3",
+   "module": "layers.3.mixer.ln_q",
+   "module_class": "SharedGain",
+   "kind": "ScaledGain",
+   "layer": 3,
+   "shape": [
+    32
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 32,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 32,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 200,
+   "scope": "mixer",
+   "role": "norm gain"
+  },
+  "ln_k_l3": {
+   "name": "ln_k_l3",
+   "module": "layers.3.mixer.ln_k",
+   "module_class": "SharedGain",
+   "kind": "ScaledGain",
+   "layer": 3,
+   "shape": [
+    32
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 32,
+     "axes": {},
+     "scaling": "fixed",
+     "ladder": [
+      32,
+      32,
+      32,
+      32
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 32,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 202,
+   "scope": "mixer",
+   "role": "norm gain"
+  },
+  "ln_f": {
+   "name": "ln_f",
+   "module": "ln_f",
+   "module_class": "ScaledGain",
+   "kind": "ScaledGain",
+   "layer": null,
+   "shape": [
+    256
+   ],
+   "dims": [
+    {
+     "name": "features",
+     "role": null,
+     "base": 256,
+     "axes": {
+      "N": 1.0
+     },
+     "scaling": "N",
+     "ladder": [
+      256,
+      512,
+      1024,
+      2048
+     ]
+    }
+   ],
+   "fan_in_base": 1,
+   "params_base": 256,
+   "trainable": true,
+   "channels": [
+    "act",
+    "prop",
+    "eff"
+   ],
+   "bwd_channels": [
+    "bwd_act",
+    "bwd_prop",
+    "bwd_eff",
+    "bwd_cross",
+    "bwd_out",
+    "bwd_raw"
+   ],
+   "publishes": [],
+   "mup_class": "vector",
+   "first_node": 238,
+   "scope": "",
+   "role": "norm gain"
+  }
+ },
+ "probes": {
+  "q_l0": {
+   "name": "q_l0",
+   "layer": 0,
+   "node": 14,
+   "channels": [
+    "rms"
+   ]
+  },
+  "k_l0": {
+   "name": "k_l0",
+   "layer": 0,
+   "node": 15,
+   "channels": [
+    "rms"
+   ]
+  },
+  "v_l0": {
+   "name": "v_l0",
+   "layer": 0,
+   "node": 16,
+   "channels": [
+    "rms"
+   ]
+  },
+  "beta_l0": {
+   "name": "beta_l0",
+   "layer": 0,
+   "node": 26,
+   "channels": [
+    "rms"
+   ]
+  },
+  "delta_l0": {
+   "name": "delta_l0",
+   "layer": 0,
+   "node": 27,
+   "channels": [
+    "rms"
+   ]
+  },
+  "alpha_l0": {
+   "name": "alpha_l0",
+   "layer": 0,
+   "node": 32,
+   "channels": [
+    "rms"
+   ]
+  },
+  "p_l0": {
+   "name": "p_l0",
+   "layer": 0,
+   "node": 46,
+   "channels": [
+    "rms"
+   ]
+  },
+  "q_l1": {
+   "name": "q_l1",
+   "layer": 1,
+   "node": 77,
+   "channels": [
+    "rms"
+   ]
+  },
+  "k_l1": {
+   "name": "k_l1",
+   "layer": 1,
+   "node": 78,
+   "channels": [
+    "rms"
+   ]
+  },
+  "v_l1": {
+   "name": "v_l1",
+   "layer": 1,
+   "node": 79,
+   "channels": [
+    "rms"
+   ]
+  },
+  "beta_l1": {
+   "name": "beta_l1",
+   "layer": 1,
+   "node": 89,
+   "channels": [
+    "rms"
+   ]
+  },
+  "delta_l1": {
+   "name": "delta_l1",
+   "layer": 1,
+   "node": 90,
+   "channels": [
+    "rms"
+   ]
+  },
+  "alpha_l1": {
+   "name": "alpha_l1",
+   "layer": 1,
+   "node": 95,
+   "channels": [
+    "rms"
+   ]
+  },
+  "p_l1": {
+   "name": "p_l1",
+   "layer": 1,
+   "node": 109,
+   "channels": [
+    "rms"
+   ]
+  },
+  "q_l2": {
+   "name": "q_l2",
+   "layer": 2,
+   "node": 140,
+   "channels": [
+    "rms"
+   ]
+  },
+  "k_l2": {
+   "name": "k_l2",
+   "layer": 2,
+   "node": 141,
+   "channels": [
+    "rms"
+   ]
+  },
+  "v_l2": {
+   "name": "v_l2",
+   "layer": 2,
+   "node": 142,
+   "channels": [
+    "rms"
+   ]
+  },
+  "beta_l2": {
+   "name": "beta_l2",
+   "layer": 2,
+   "node": 152,
+   "channels": [
+    "rms"
+   ]
+  },
+  "delta_l2": {
+   "name": "delta_l2",
+   "layer": 2,
+   "node": 153,
+   "channels": [
+    "rms"
+   ]
+  },
+  "alpha_l2": {
+   "name": "alpha_l2",
+   "layer": 2,
+   "node": 158,
+   "channels": [
+    "rms"
+   ]
+  },
+  "p_l2": {
+   "name": "p_l2",
+   "layer": 2,
+   "node": 172,
+   "channels": [
+    "rms"
+   ]
+  },
+  "g_l3": {
+   "name": "g_l3",
+   "layer": 3,
+   "node": 195,
+   "channels": [
+    "rms"
+   ]
+  },
+  "q_l3": {
+   "name": "q_l3",
+   "layer": 3,
+   "node": 196,
+   "channels": [
+    "rms"
+   ]
+  },
+  "p_l3": {
+   "name": "p_l3",
+   "layer": 3,
+   "node": 217,
+   "channels": [
+    "rms"
+   ]
+  }
+ },
+ "nodes": [
+  {
+   "id": 0,
+   "kind": "input",
+   "label": "ids",
+   "shape": [
+    2,
+    1024
+   ],
+   "dtype": "int64",
+   "layer": null
+  },
+  {
+   "id": 1,
+   "kind": "input",
+   "label": "targets",
+   "shape": [
+    2,
+    1024
+   ],
+   "dtype": "int64",
+   "layer": null
+  },
+  {
+   "id": 2,
+   "kind": "tensor",
+   "label": "wte",
+   "tensor": "wte",
+   "layer": null
+  },
+  {
+   "id": 3,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.0"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 4,
+   "kind": "tensor",
+   "label": "ln_attn_l0",
+   "scope": [
+    "layers.0"
+   ],
+   "tensor": "ln_attn_l0",
+   "layer": 0
+  },
+  {
+   "id": 5,
+   "kind": "tensor",
+   "label": "q_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "q_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 6,
+   "kind": "tensor",
+   "label": "q_conv1d_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "q_conv1d_l0",
+   "layer": 0
+  },
+  {
+   "id": 7,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 8,
+   "kind": "tensor",
+   "label": "k_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "k_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 9,
+   "kind": "tensor",
+   "label": "k_conv1d_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "k_conv1d_l0",
+   "layer": 0
+  },
+  {
+   "id": 10,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 11,
+   "kind": "tensor",
+   "label": "v_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "v_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 12,
+   "kind": "tensor",
+   "label": "v_conv1d_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "v_conv1d_l0",
+   "layer": 0
+  },
+  {
+   "id": 13,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 14,
+   "kind": "probe",
+   "label": "q_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "q_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 15,
+   "kind": "probe",
+   "label": "k_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "k_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 16,
+   "kind": "probe",
+   "label": "v_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "v_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 17,
+   "kind": "op",
+   "label": "normalize",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 18,
+   "kind": "op",
+   "label": "normalize",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 19,
+   "kind": "fn",
+   "label": "_repeat_heads",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 20,
+   "kind": "fn",
+   "label": "_repeat_heads",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 21,
+   "kind": "tensor",
+   "label": "b_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "b_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 22,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 23,
+   "kind": "tensor",
+   "label": "a_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "a_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 24,
+   "kind": "tensor",
+   "label": "dt_bias_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "dt_bias_l0",
+   "layer": 0
+  },
+  {
+   "id": 25,
+   "kind": "op",
+   "label": "softplus",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 26,
+   "kind": "probe",
+   "label": "beta_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "beta_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 27,
+   "kind": "probe",
+   "label": "delta_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "delta_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 28,
+   "kind": "tensor",
+   "label": "A_log_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "A_log_l0",
+   "direct": true,
+   "layer": 0
+  },
+  {
+   "id": 29,
+   "kind": "op",
+   "label": "exp",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 30,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 31,
+   "kind": "op",
+   "label": "exp",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 32,
+   "kind": "probe",
+   "label": "alpha_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "alpha_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 33,
+   "kind": "fn",
+   "label": "gated_delta_rule",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 34,
+   "kind": "tensor",
+   "label": "z_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "z_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 35,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 36,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 37,
+   "kind": "tensor",
+   "label": "ln_out_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "ln_out_l0",
+   "layer": 0
+  },
+  {
+   "id": 38,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 39,
+   "kind": "tensor",
+   "label": "o_proj_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.mixer"
+   ],
+   "tensor": "o_proj_l0",
+   "layer": 0
+  },
+  {
+   "id": 40,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.0"
+   ],
+   "layer": 0,
+   "residual": true
+  },
+  {
+   "id": 41,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.0"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 42,
+   "kind": "tensor",
+   "label": "ln_moe_l0",
+   "scope": [
+    "layers.0"
+   ],
+   "tensor": "ln_moe_l0",
+   "layer": 0
+  },
+  {
+   "id": 43,
+   "kind": "tensor",
+   "label": "router_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "router_l0",
+   "layer": 0
+  },
+  {
+   "id": 44,
+   "kind": "op",
+   "label": "softmax",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 45,
+   "kind": "op",
+   "label": "topk",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 46,
+   "kind": "probe",
+   "label": "p_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "p_l0",
+   "channels": [
+    "rms"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 47,
+   "kind": "publish",
+   "label": "gates of expert_gate_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "expert_gate_l0",
+   "channel": "gates",
+   "layer": 0
+  },
+  {
+   "id": 48,
+   "kind": "publish",
+   "label": "gates of expert_up_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "expert_up_l0",
+   "channel": "gates",
+   "layer": 0
+  },
+  {
+   "id": 49,
+   "kind": "publish",
+   "label": "gates of expert_down_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "expert_down_l0",
+   "channel": "gates",
+   "layer": 0
+  },
+  {
+   "id": 50,
+   "kind": "tensor",
+   "label": "expert_gate_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "expert_gate_l0",
+   "layer": 0
+  },
+  {
+   "id": 51,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 52,
+   "kind": "tensor",
+   "label": "expert_up_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "expert_up_l0",
+   "layer": 0
+  },
+  {
+   "id": 53,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 54,
+   "kind": "tensor",
+   "label": "expert_down_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "expert_down_l0",
+   "layer": 0
+  },
+  {
+   "id": 55,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 56,
+   "kind": "tensor",
+   "label": "shared_gate_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "shared_gate_l0",
+   "layer": 0
+  },
+  {
+   "id": 57,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 58,
+   "kind": "tensor",
+   "label": "shared_up_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "shared_up_l0",
+   "layer": 0
+  },
+  {
+   "id": 59,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 60,
+   "kind": "tensor",
+   "label": "shared_down_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "shared_down_l0",
+   "layer": 0
+  },
+  {
+   "id": 61,
+   "kind": "tensor",
+   "label": "shared_expert_gate_l0",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "tensor": "shared_expert_gate_l0",
+   "layer": 0
+  },
+  {
+   "id": 62,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 63,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 64,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.0",
+    "layers.0.moe"
+   ],
+   "layer": 0
+  },
+  {
+   "id": 65,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.0"
+   ],
+   "layer": 0,
+   "residual": true
+  },
+  {
+   "id": 66,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.1"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 67,
+   "kind": "tensor",
+   "label": "ln_attn_l1",
+   "scope": [
+    "layers.1"
+   ],
+   "tensor": "ln_attn_l1",
+   "layer": 1
+  },
+  {
+   "id": 68,
+   "kind": "tensor",
+   "label": "q_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "q_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 69,
+   "kind": "tensor",
+   "label": "q_conv1d_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "q_conv1d_l1",
+   "layer": 1
+  },
+  {
+   "id": 70,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 71,
+   "kind": "tensor",
+   "label": "k_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "k_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 72,
+   "kind": "tensor",
+   "label": "k_conv1d_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "k_conv1d_l1",
+   "layer": 1
+  },
+  {
+   "id": 73,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 74,
+   "kind": "tensor",
+   "label": "v_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "v_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 75,
+   "kind": "tensor",
+   "label": "v_conv1d_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "v_conv1d_l1",
+   "layer": 1
+  },
+  {
+   "id": 76,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 77,
+   "kind": "probe",
+   "label": "q_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "q_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 78,
+   "kind": "probe",
+   "label": "k_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "k_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 79,
+   "kind": "probe",
+   "label": "v_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "v_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 80,
+   "kind": "op",
+   "label": "normalize",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 81,
+   "kind": "op",
+   "label": "normalize",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 82,
+   "kind": "fn",
+   "label": "_repeat_heads",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 83,
+   "kind": "fn",
+   "label": "_repeat_heads",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 84,
+   "kind": "tensor",
+   "label": "b_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "b_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 85,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 86,
+   "kind": "tensor",
+   "label": "a_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "a_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 87,
+   "kind": "tensor",
+   "label": "dt_bias_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "dt_bias_l1",
+   "layer": 1
+  },
+  {
+   "id": 88,
+   "kind": "op",
+   "label": "softplus",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 89,
+   "kind": "probe",
+   "label": "beta_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "beta_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 90,
+   "kind": "probe",
+   "label": "delta_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "delta_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 91,
+   "kind": "tensor",
+   "label": "A_log_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "A_log_l1",
+   "direct": true,
+   "layer": 1
+  },
+  {
+   "id": 92,
+   "kind": "op",
+   "label": "exp",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 93,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 94,
+   "kind": "op",
+   "label": "exp",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 95,
+   "kind": "probe",
+   "label": "alpha_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "alpha_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 96,
+   "kind": "fn",
+   "label": "gated_delta_rule",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 97,
+   "kind": "tensor",
+   "label": "z_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "z_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 98,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 99,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 100,
+   "kind": "tensor",
+   "label": "ln_out_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "ln_out_l1",
+   "layer": 1
+  },
+  {
+   "id": 101,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 102,
+   "kind": "tensor",
+   "label": "o_proj_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.mixer"
+   ],
+   "tensor": "o_proj_l1",
+   "layer": 1
+  },
+  {
+   "id": 103,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.1"
+   ],
+   "layer": 1,
+   "residual": true
+  },
+  {
+   "id": 104,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.1"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 105,
+   "kind": "tensor",
+   "label": "ln_moe_l1",
+   "scope": [
+    "layers.1"
+   ],
+   "tensor": "ln_moe_l1",
+   "layer": 1
+  },
+  {
+   "id": 106,
+   "kind": "tensor",
+   "label": "router_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "router_l1",
+   "layer": 1
+  },
+  {
+   "id": 107,
+   "kind": "op",
+   "label": "softmax",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 108,
+   "kind": "op",
+   "label": "topk",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 109,
+   "kind": "probe",
+   "label": "p_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "p_l1",
+   "channels": [
+    "rms"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 110,
+   "kind": "publish",
+   "label": "gates of expert_gate_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "expert_gate_l1",
+   "channel": "gates",
+   "layer": 1
+  },
+  {
+   "id": 111,
+   "kind": "publish",
+   "label": "gates of expert_up_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "expert_up_l1",
+   "channel": "gates",
+   "layer": 1
+  },
+  {
+   "id": 112,
+   "kind": "publish",
+   "label": "gates of expert_down_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "expert_down_l1",
+   "channel": "gates",
+   "layer": 1
+  },
+  {
+   "id": 113,
+   "kind": "tensor",
+   "label": "expert_gate_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "expert_gate_l1",
+   "layer": 1
+  },
+  {
+   "id": 114,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 115,
+   "kind": "tensor",
+   "label": "expert_up_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "expert_up_l1",
+   "layer": 1
+  },
+  {
+   "id": 116,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 117,
+   "kind": "tensor",
+   "label": "expert_down_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "expert_down_l1",
+   "layer": 1
+  },
+  {
+   "id": 118,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 119,
+   "kind": "tensor",
+   "label": "shared_gate_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "shared_gate_l1",
+   "layer": 1
+  },
+  {
+   "id": 120,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 121,
+   "kind": "tensor",
+   "label": "shared_up_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "shared_up_l1",
+   "layer": 1
+  },
+  {
+   "id": 122,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 123,
+   "kind": "tensor",
+   "label": "shared_down_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "shared_down_l1",
+   "layer": 1
+  },
+  {
+   "id": 124,
+   "kind": "tensor",
+   "label": "shared_expert_gate_l1",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "tensor": "shared_expert_gate_l1",
+   "layer": 1
+  },
+  {
+   "id": 125,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 126,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 127,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.1",
+    "layers.1.moe"
+   ],
+   "layer": 1
+  },
+  {
+   "id": 128,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.1"
+   ],
+   "layer": 1,
+   "residual": true
+  },
+  {
+   "id": 129,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.2"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 130,
+   "kind": "tensor",
+   "label": "ln_attn_l2",
+   "scope": [
+    "layers.2"
+   ],
+   "tensor": "ln_attn_l2",
+   "layer": 2
+  },
+  {
+   "id": 131,
+   "kind": "tensor",
+   "label": "q_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "q_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 132,
+   "kind": "tensor",
+   "label": "q_conv1d_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "q_conv1d_l2",
+   "layer": 2
+  },
+  {
+   "id": 133,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 134,
+   "kind": "tensor",
+   "label": "k_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "k_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 135,
+   "kind": "tensor",
+   "label": "k_conv1d_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "k_conv1d_l2",
+   "layer": 2
+  },
+  {
+   "id": 136,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 137,
+   "kind": "tensor",
+   "label": "v_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "v_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 138,
+   "kind": "tensor",
+   "label": "v_conv1d_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "v_conv1d_l2",
+   "layer": 2
+  },
+  {
+   "id": 139,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 140,
+   "kind": "probe",
+   "label": "q_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "q_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 141,
+   "kind": "probe",
+   "label": "k_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "k_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 142,
+   "kind": "probe",
+   "label": "v_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "v_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 143,
+   "kind": "op",
+   "label": "normalize",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 144,
+   "kind": "op",
+   "label": "normalize",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 145,
+   "kind": "fn",
+   "label": "_repeat_heads",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 146,
+   "kind": "fn",
+   "label": "_repeat_heads",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 147,
+   "kind": "tensor",
+   "label": "b_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "b_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 148,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 149,
+   "kind": "tensor",
+   "label": "a_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "a_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 150,
+   "kind": "tensor",
+   "label": "dt_bias_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "dt_bias_l2",
+   "layer": 2
+  },
+  {
+   "id": 151,
+   "kind": "op",
+   "label": "softplus",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 152,
+   "kind": "probe",
+   "label": "beta_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "beta_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 153,
+   "kind": "probe",
+   "label": "delta_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "delta_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 154,
+   "kind": "tensor",
+   "label": "A_log_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "A_log_l2",
+   "direct": true,
+   "layer": 2
+  },
+  {
+   "id": 155,
+   "kind": "op",
+   "label": "exp",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 156,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 157,
+   "kind": "op",
+   "label": "exp",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 158,
+   "kind": "probe",
+   "label": "alpha_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "alpha_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 159,
+   "kind": "fn",
+   "label": "gated_delta_rule",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 160,
+   "kind": "tensor",
+   "label": "z_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "z_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 161,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 162,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 163,
+   "kind": "tensor",
+   "label": "ln_out_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "ln_out_l2",
+   "layer": 2
+  },
+  {
+   "id": 164,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 165,
+   "kind": "tensor",
+   "label": "o_proj_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.mixer"
+   ],
+   "tensor": "o_proj_l2",
+   "layer": 2
+  },
+  {
+   "id": 166,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.2"
+   ],
+   "layer": 2,
+   "residual": true
+  },
+  {
+   "id": 167,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.2"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 168,
+   "kind": "tensor",
+   "label": "ln_moe_l2",
+   "scope": [
+    "layers.2"
+   ],
+   "tensor": "ln_moe_l2",
+   "layer": 2
+  },
+  {
+   "id": 169,
+   "kind": "tensor",
+   "label": "router_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "router_l2",
+   "layer": 2
+  },
+  {
+   "id": 170,
+   "kind": "op",
+   "label": "softmax",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 171,
+   "kind": "op",
+   "label": "topk",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 172,
+   "kind": "probe",
+   "label": "p_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "p_l2",
+   "channels": [
+    "rms"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 173,
+   "kind": "publish",
+   "label": "gates of expert_gate_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "expert_gate_l2",
+   "channel": "gates",
+   "layer": 2
+  },
+  {
+   "id": 174,
+   "kind": "publish",
+   "label": "gates of expert_up_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "expert_up_l2",
+   "channel": "gates",
+   "layer": 2
+  },
+  {
+   "id": 175,
+   "kind": "publish",
+   "label": "gates of expert_down_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "expert_down_l2",
+   "channel": "gates",
+   "layer": 2
+  },
+  {
+   "id": 176,
+   "kind": "tensor",
+   "label": "expert_gate_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "expert_gate_l2",
+   "layer": 2
+  },
+  {
+   "id": 177,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 178,
+   "kind": "tensor",
+   "label": "expert_up_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "expert_up_l2",
+   "layer": 2
+  },
+  {
+   "id": 179,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 180,
+   "kind": "tensor",
+   "label": "expert_down_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "expert_down_l2",
+   "layer": 2
+  },
+  {
+   "id": 181,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 182,
+   "kind": "tensor",
+   "label": "shared_gate_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "shared_gate_l2",
+   "layer": 2
+  },
+  {
+   "id": 183,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 184,
+   "kind": "tensor",
+   "label": "shared_up_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "shared_up_l2",
+   "layer": 2
+  },
+  {
+   "id": 185,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 186,
+   "kind": "tensor",
+   "label": "shared_down_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "shared_down_l2",
+   "layer": 2
+  },
+  {
+   "id": 187,
+   "kind": "tensor",
+   "label": "shared_expert_gate_l2",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "tensor": "shared_expert_gate_l2",
+   "layer": 2
+  },
+  {
+   "id": 188,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 189,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 190,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.2",
+    "layers.2.moe"
+   ],
+   "layer": 2
+  },
+  {
+   "id": 191,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.2"
+   ],
+   "layer": 2,
+   "residual": true
+  },
+  {
+   "id": 192,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.3"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 193,
+   "kind": "tensor",
+   "label": "ln_attn_l3",
+   "scope": [
+    "layers.3"
+   ],
+   "tensor": "ln_attn_l3",
+   "layer": 3
+  },
+  {
+   "id": 194,
+   "kind": "tensor",
+   "label": "q_proj_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "q_proj_l3",
+   "layer": 3
+  },
+  {
+   "id": 195,
+   "kind": "probe",
+   "label": "g_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "g_l3",
+   "channels": [
+    "rms"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 196,
+   "kind": "probe",
+   "label": "q_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "q_l3",
+   "channels": [
+    "rms"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 197,
+   "kind": "tensor",
+   "label": "k_proj_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "k_proj_l3",
+   "layer": 3
+  },
+  {
+   "id": 198,
+   "kind": "tensor",
+   "label": "v_proj_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "v_proj_l3",
+   "layer": 3
+  },
+  {
+   "id": 199,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 200,
+   "kind": "tensor",
+   "label": "ln_q_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "ln_q_l3",
+   "layer": 3
+  },
+  {
+   "id": 201,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 202,
+   "kind": "tensor",
+   "label": "ln_k_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "ln_k_l3",
+   "layer": 3
+  },
+  {
+   "id": 203,
+   "kind": "fn",
+   "label": "apply_partial_rope",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 204,
+   "kind": "fn",
+   "label": "apply_partial_rope",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 205,
+   "kind": "fn",
+   "label": "_repeat_kv",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 206,
+   "kind": "fn",
+   "label": "_repeat_kv",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 207,
+   "kind": "op",
+   "label": "scaled_dot_product_attention",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 208,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 209,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 210,
+   "kind": "tensor",
+   "label": "o_proj_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.mixer"
+   ],
+   "tensor": "o_proj_l3",
+   "layer": 3
+  },
+  {
+   "id": 211,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.3"
+   ],
+   "layer": 3,
+   "residual": true
+  },
+  {
+   "id": 212,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "scope": [
+    "layers.3"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 213,
+   "kind": "tensor",
+   "label": "ln_moe_l3",
+   "scope": [
+    "layers.3"
+   ],
+   "tensor": "ln_moe_l3",
+   "layer": 3
+  },
+  {
+   "id": 214,
+   "kind": "tensor",
+   "label": "router_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "router_l3",
+   "layer": 3
+  },
+  {
+   "id": 215,
+   "kind": "op",
+   "label": "softmax",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 216,
+   "kind": "op",
+   "label": "topk",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 217,
+   "kind": "probe",
+   "label": "p_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "p_l3",
+   "channels": [
+    "rms"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 218,
+   "kind": "publish",
+   "label": "gates of expert_gate_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "expert_gate_l3",
+   "channel": "gates",
+   "layer": 3
+  },
+  {
+   "id": 219,
+   "kind": "publish",
+   "label": "gates of expert_up_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "expert_up_l3",
+   "channel": "gates",
+   "layer": 3
+  },
+  {
+   "id": 220,
+   "kind": "publish",
+   "label": "gates of expert_down_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "expert_down_l3",
+   "channel": "gates",
+   "layer": 3
+  },
+  {
+   "id": 221,
+   "kind": "tensor",
+   "label": "expert_gate_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "expert_gate_l3",
+   "layer": 3
+  },
+  {
+   "id": 222,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 223,
+   "kind": "tensor",
+   "label": "expert_up_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "expert_up_l3",
+   "layer": 3
+  },
+  {
+   "id": 224,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 225,
+   "kind": "tensor",
+   "label": "expert_down_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "expert_down_l3",
+   "layer": 3
+  },
+  {
+   "id": 226,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 227,
+   "kind": "tensor",
+   "label": "shared_gate_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "shared_gate_l3",
+   "layer": 3
+  },
+  {
+   "id": 228,
+   "kind": "op",
+   "label": "silu",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 229,
+   "kind": "tensor",
+   "label": "shared_up_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "shared_up_l3",
+   "layer": 3
+  },
+  {
+   "id": 230,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 231,
+   "kind": "tensor",
+   "label": "shared_down_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "shared_down_l3",
+   "layer": 3
+  },
+  {
+   "id": 232,
+   "kind": "tensor",
+   "label": "shared_expert_gate_l3",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "tensor": "shared_expert_gate_l3",
+   "layer": 3
+  },
+  {
+   "id": 233,
+   "kind": "op",
+   "label": "sigmoid",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 234,
+   "kind": "op",
+   "label": "mul",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 235,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.3",
+    "layers.3.moe"
+   ],
+   "layer": 3
+  },
+  {
+   "id": 236,
+   "kind": "op",
+   "label": "add",
+   "scope": [
+    "layers.3"
+   ],
+   "layer": 3,
+   "residual": true
+  },
+  {
+   "id": 237,
+   "kind": "fn",
+   "label": "_rms_norm",
+   "layer": null
+  },
+  {
+   "id": 238,
+   "kind": "tensor",
+   "label": "ln_f",
+   "tensor": "ln_f",
+   "layer": null
+  },
+  {
+   "id": 239,
+   "kind": "tensor",
+   "label": "lm_head",
+   "tensor": "lm_head",
+   "layer": null
+  },
+  {
+   "id": 240,
+   "kind": "op",
+   "label": "cross_entropy",
+   "layer": null
+  },
+  {
+   "id": 241,
+   "kind": "output",
+   "label": "output",
+   "layer": null
+  }
+ ],
+ "edges": [
+  [
+   0,
+   2
+  ],
+  [
+   1,
+   240
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   2,
+   40
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   4,
+   21
+  ],
+  [
+   4,
+   23
+  ],
+  [
+   4,
+   34
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   7,
+   14
+  ],
+  [
+   7,
+   17
+  ],
+  [
+   8,
+   9
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   10,
+   15
+  ],
+  [
+   10,
+   18
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   12,
+   13
+  ],
+  [
+   13,
+   16
+  ],
+  [
+   13,
+   33
+  ],
+  [
+   17,
+   19
+  ],
+  [
+   18,
+   20
+  ],
+  [
+   19,
+   33
+  ],
+  [
+   20,
+   33
+  ],
+  [
+   21,
+   22
+  ],
+  [
+   22,
+   26
+  ],
+  [
+   22,
+   33
+  ],
+  [
+   23,
+   24
+  ],
+  [
+   24,
+   25
+  ],
+  [
+   25,
+   27
+  ],
+  [
+   25,
+   30
+  ],
+  [
+   28,
+   29
+  ],
+  [
+   29,
+   30
+  ],
+  [
+   30,
+   31
+  ],
+  [
+   30,
+   33
+  ],
+  [
+   31,
+   32
+  ],
+  [
+   33,
+   36
+  ],
+  [
+   34,
+   35
+  ],
+  [
+   35,
+   38
+  ],
+  [
+   36,
+   37
+  ],
+  [
+   37,
+   38
+  ],
+  [
+   38,
+   39
+  ],
+  [
+   39,
+   40
+  ],
+  [
+   40,
+   41
+  ],
+  [
+   40,
+   65
+  ],
+  [
+   41,
+   42
+  ],
+  [
+   42,
+   43
+  ],
+  [
+   42,
+   50
+  ],
+  [
+   42,
+   52
+  ],
+  [
+   42,
+   56
+  ],
+  [
+   42,
+   58
+  ],
+  [
+   42,
+   61
+  ],
+  [
+   43,
+   44
+  ],
+  [
+   44,
+   45
+  ],
+  [
+   44,
+   46
+  ],
+  [
+   45,
+   47
+  ],
+  [
+   45,
+   48
+  ],
+  [
+   45,
+   49
+  ],
+  [
+   45,
+   55
+  ],
+  [
+   50,
+   51
+  ],
+  [
+   51,
+   53
+  ],
+  [
+   52,
+   53
+  ],
+  [
+   53,
+   54
+  ],
+  [
+   54,
+   55
+  ],
+  [
+   55,
+   64
+  ],
+  [
+   56,
+   57
+  ],
+  [
+   57,
+   59
+  ],
+  [
+   58,
+   59
+  ],
+  [
+   59,
+   60
+  ],
+  [
+   60,
+   63
+  ],
+  [
+   61,
+   62
+  ],
+  [
+   62,
+   63
+  ],
+  [
+   63,
+   64
+  ],
+  [
+   64,
+   65
+  ],
+  [
+   65,
+   66
+  ],
+  [
+   65,
+   103
+  ],
+  [
+   66,
+   67
+  ],
+  [
+   67,
+   68
+  ],
+  [
+   67,
+   71
+  ],
+  [
+   67,
+   74
+  ],
+  [
+   67,
+   84
+  ],
+  [
+   67,
+   86
+  ],
+  [
+   67,
+   97
+  ],
+  [
+   68,
+   69
+  ],
+  [
+   69,
+   70
+  ],
+  [
+   70,
+   77
+  ],
+  [
+   70,
+   80
+  ],
+  [
+   71,
+   72
+  ],
+  [
+   72,
+   73
+  ],
+  [
+   73,
+   78
+  ],
+  [
+   73,
+   81
+  ],
+  [
+   74,
+   75
+  ],
+  [
+   75,
+   76
+  ],
+  [
+   76,
+   79
+  ],
+  [
+   76,
+   96
+  ],
+  [
+   80,
+   82
+  ],
+  [
+   81,
+   83
+  ],
+  [
+   82,
+   96
+  ],
+  [
+   83,
+   96
+  ],
+  [
+   84,
+   85
+  ],
+  [
+   85,
+   89
+  ],
+  [
+   85,
+   96
+  ],
+  [
+   86,
+   87
+  ],
+  [
+   87,
+   88
+  ],
+  [
+   88,
+   90
+  ],
+  [
+   88,
+   93
+  ],
+  [
+   91,
+   92
+  ],
+  [
+   92,
+   93
+  ],
+  [
+   93,
+   94
+  ],
+  [
+   93,
+   96
+  ],
+  [
+   94,
+   95
+  ],
+  [
+   96,
+   99
+  ],
+  [
+   97,
+   98
+  ],
+  [
+   98,
+   101
+  ],
+  [
+   99,
+   100
+  ],
+  [
+   100,
+   101
+  ],
+  [
+   101,
+   102
+  ],
+  [
+   102,
+   103
+  ],
+  [
+   103,
+   104
+  ],
+  [
+   103,
+   128
+  ],
+  [
+   104,
+   105
+  ],
+  [
+   105,
+   106
+  ],
+  [
+   105,
+   113
+  ],
+  [
+   105,
+   115
+  ],
+  [
+   105,
+   119
+  ],
+  [
+   105,
+   121
+  ],
+  [
+   105,
+   124
+  ],
+  [
+   106,
+   107
+  ],
+  [
+   107,
+   108
+  ],
+  [
+   107,
+   109
+  ],
+  [
+   108,
+   110
+  ],
+  [
+   108,
+   111
+  ],
+  [
+   108,
+   112
+  ],
+  [
+   108,
+   118
+  ],
+  [
+   113,
+   114
+  ],
+  [
+   114,
+   116
+  ],
+  [
+   115,
+   116
+  ],
+  [
+   116,
+   117
+  ],
+  [
+   117,
+   118
+  ],
+  [
+   118,
+   127
+  ],
+  [
+   119,
+   120
+  ],
+  [
+   120,
+   122
+  ],
+  [
+   121,
+   122
+  ],
+  [
+   122,
+   123
+  ],
+  [
+   123,
+   126
+  ],
+  [
+   124,
+   125
+  ],
+  [
+   125,
+   126
+  ],
+  [
+   126,
+   127
+  ],
+  [
+   127,
+   128
+  ],
+  [
+   128,
+   129
+  ],
+  [
+   128,
+   166
+  ],
+  [
+   129,
+   130
+  ],
+  [
+   130,
+   131
+  ],
+  [
+   130,
+   134
+  ],
+  [
+   130,
+   137
+  ],
+  [
+   130,
+   147
+  ],
+  [
+   130,
+   149
+  ],
+  [
+   130,
+   160
+  ],
+  [
+   131,
+   132
+  ],
+  [
+   132,
+   133
+  ],
+  [
+   133,
+   140
+  ],
+  [
+   133,
+   143
+  ],
+  [
+   134,
+   135
+  ],
+  [
+   135,
+   136
+  ],
+  [
+   136,
+   141
+  ],
+  [
+   136,
+   144
+  ],
+  [
+   137,
+   138
+  ],
+  [
+   138,
+   139
+  ],
+  [
+   139,
+   142
+  ],
+  [
+   139,
+   159
+  ],
+  [
+   143,
+   145
+  ],
+  [
+   144,
+   146
+  ],
+  [
+   145,
+   159
+  ],
+  [
+   146,
+   159
+  ],
+  [
+   147,
+   148
+  ],
+  [
+   148,
+   152
+  ],
+  [
+   148,
+   159
+  ],
+  [
+   149,
+   150
+  ],
+  [
+   150,
+   151
+  ],
+  [
+   151,
+   153
+  ],
+  [
+   151,
+   156
+  ],
+  [
+   154,
+   155
+  ],
+  [
+   155,
+   156
+  ],
+  [
+   156,
+   157
+  ],
+  [
+   156,
+   159
+  ],
+  [
+   157,
+   158
+  ],
+  [
+   159,
+   162
+  ],
+  [
+   160,
+   161
+  ],
+  [
+   161,
+   164
+  ],
+  [
+   162,
+   163
+  ],
+  [
+   163,
+   164
+  ],
+  [
+   164,
+   165
+  ],
+  [
+   165,
+   166
+  ],
+  [
+   166,
+   167
+  ],
+  [
+   166,
+   191
+  ],
+  [
+   167,
+   168
+  ],
+  [
+   168,
+   169
+  ],
+  [
+   168,
+   176
+  ],
+  [
+   168,
+   178
+  ],
+  [
+   168,
+   182
+  ],
+  [
+   168,
+   184
+  ],
+  [
+   168,
+   187
+  ],
+  [
+   169,
+   170
+  ],
+  [
+   170,
+   171
+  ],
+  [
+   170,
+   172
+  ],
+  [
+   171,
+   173
+  ],
+  [
+   171,
+   174
+  ],
+  [
+   171,
+   175
+  ],
+  [
+   171,
+   181
+  ],
+  [
+   176,
+   177
+  ],
+  [
+   177,
+   179
+  ],
+  [
+   178,
+   179
+  ],
+  [
+   179,
+   180
+  ],
+  [
+   180,
+   181
+  ],
+  [
+   181,
+   190
+  ],
+  [
+   182,
+   183
+  ],
+  [
+   183,
+   185
+  ],
+  [
+   184,
+   185
+  ],
+  [
+   185,
+   186
+  ],
+  [
+   186,
+   189
+  ],
+  [
+   187,
+   188
+  ],
+  [
+   188,
+   189
+  ],
+  [
+   189,
+   190
+  ],
+  [
+   190,
+   191
+  ],
+  [
+   191,
+   192
+  ],
+  [
+   191,
+   211
+  ],
+  [
+   192,
+   193
+  ],
+  [
+   193,
+   194
+  ],
+  [
+   193,
+   197
+  ],
+  [
+   193,
+   198
+  ],
+  [
+   194,
+   195
+  ],
+  [
+   194,
+   196
+  ],
+  [
+   194,
+   199
+  ],
+  [
+   194,
+   208
+  ],
+  [
+   197,
+   201
+  ],
+  [
+   198,
+   206
+  ],
+  [
+   199,
+   200
+  ],
+  [
+   200,
+   203
+  ],
+  [
+   201,
+   202
+  ],
+  [
+   202,
+   204
+  ],
+  [
+   203,
+   207
+  ],
+  [
+   204,
+   205
+  ],
+  [
+   205,
+   207
+  ],
+  [
+   206,
+   207
+  ],
+  [
+   207,
+   209
+  ],
+  [
+   208,
+   209
+  ],
+  [
+   209,
+   210
+  ],
+  [
+   210,
+   211
+  ],
+  [
+   211,
+   212
+  ],
+  [
+   211,
+   236
+  ],
+  [
+   212,
+   213
+  ],
+  [
+   213,
+   214
+  ],
+  [
+   213,
+   221
+  ],
+  [
+   213,
+   223
+  ],
+  [
+   213,
+   227
+  ],
+  [
+   213,
+   229
+  ],
+  [
+   213,
+   232
+  ],
+  [
+   214,
+   215
+  ],
+  [
+   215,
+   216
+  ],
+  [
+   215,
+   217
+  ],
+  [
+   216,
+   218
+  ],
+  [
+   216,
+   219
+  ],
+  [
+   216,
+   220
+  ],
+  [
+   216,
+   226
+  ],
+  [
+   221,
+   222
+  ],
+  [
+   222,
+   224
+  ],
+  [
+   223,
+   224
+  ],
+  [
+   224,
+   225
+  ],
+  [
+   225,
+   226
+  ],
+  [
+   226,
+   235
+  ],
+  [
+   227,
+   228
+  ],
+  [
+   228,
+   230
+  ],
+  [
+   229,
+   230
+  ],
+  [
+   230,
+   231
+  ],
+  [
+   231,
+   234
+  ],
+  [
+   232,
+   233
+  ],
+  [
+   233,
+   234
+  ],
+  [
+   234,
+   235
+  ],
+  [
+   235,
+   236
+  ],
+  [
+   236,
+   237
+  ],
+  [
+   237,
+   238
+  ],
+  [
+   238,
+   239
+  ],
+  [
+   239,
+   240
+  ],
+  [
+   239,
+   241
+  ],
+  [
+   240,
+   241
+  ]
+ ]
+}
